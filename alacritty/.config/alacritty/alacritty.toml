@@ -1,5 +1,5 @@
 general.live_config_reload = true
-working_directory = "None"
+general.working_directory = "None"
 
 [bell]
 animation = "EaseOutExpo"
