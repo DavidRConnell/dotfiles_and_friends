@@ -2,6 +2,10 @@ toggle_keep_vp v
 save_image
 zoom_fit s
 
+toggle_pause
+reload_plus
+reload_minus
+
 zoom_in plus KP_Add
 zoom_out minus KP_Subtract
 
@@ -10,5 +14,5 @@ scroll_down j
 scroll_up k
 scroll_right l
 
-next_img C-n Right space
-prev_img C-p Left BackSpace
+next_img C-j Right space
+prev_img C-k Left BackSpace

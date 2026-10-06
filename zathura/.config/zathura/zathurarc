@@ -23,9 +23,9 @@ map [fullscreen] <C-k> navigate previous
 map [fullscreen] <C-[> toggle_fullscreen
 map [fullscreen] <Space> toggle_index
 
-map [index] <C-n> navigate_index next
-map [index] <C-p> navigate_index previous
-map [index] <C-Space> navigate_index expand
+map [index] <C-n> navigate_index down
+map [index] <C-p> navigate_index up
+map [index] <C-Space> navigate_index toggle
 
 set highlight-active-color "#0030a6"
 set highlight-transparency 0.3
