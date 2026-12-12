@@ -9,7 +9,7 @@ c.tabs.title.format = "{audio} {current_title}"
 
 c.url.start_pages = "start.home"
 c.url.default_page = "start.home"
-c.url.searchengines = {"DEFAULT": "http://searx.home/?q={}"}
+c.url.searchengines = {"DEFAULT": "https://searx.home/?q={}"}
 
 c.downloads.remove_finished = 5000
 c.hints.mode = "letter"
@@ -29,6 +29,7 @@ c.bindings.key_mappings = {
     "<Ctrl-Space>": "<Tab>",
 }
 c.content.autoplay = False
+c.content.blocking.method = "adblock"
 
 clipboard_domains = {'app.addy.io', 'github.com', 'gitlab.com'}
 for domain in clipboard_domains:
@@ -131,4 +132,4 @@ config.bind(
     mode="normal"
 )
 
-c.content.headers.user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:106.0) Gecko/20100101 Firefox/106.0"
+# c.content.headers.user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/118.0"

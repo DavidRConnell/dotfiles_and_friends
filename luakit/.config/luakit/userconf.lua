@@ -1,6 +1,11 @@
 local modes = require("modes")
 local settings = require("settings")
 
+require("adblock")
+require("adblock_chrome")
+
+luakit.cache_dir = "/tmp/luakit"
+
 modes.remove_binds("normal", {"<Control-d>"})
 modes.remap_binds("normal", {
 	{"{", "gT"},
@@ -37,5 +42,24 @@ modes.remap_binds("normal", {
 	{"<Control-d>", "ZQ"},
 })
 
-local editor = require( "editor")
-editor.editor_cmd = "alacritty -e nvim {file} +{line}"
+local editor = require("editor")
+editor.editor_cmd = "emacsclient -ca ''"
+
+local select = require("select")
+local follow = require("follow")
+follow.pattern_maker = follow.pattern_styles.match_label
+select.label_maker = function ()
+    local chars = charset("aoeusnth")
+    return trim(sort(reverse(chars)))
+end
+
+settings.window.default_search_engine = "duckduckgo"
+
+local webview = require("webview")
+webview.add_signal("init", function (view)
+    view:add_signal("new-window-decision", function (v, uri, reason)
+        local w = window.ancestor(v)
+        w:new_window(uri)
+        return true
+    end)
+end)
