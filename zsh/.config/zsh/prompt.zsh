@@ -82,7 +82,7 @@ prompt_purification_setup() {
 	host_prompt=""
     fi
 
-    PROMPT=" $git_prompt$caret_prompt "
+    PROMPT="$git_prompt$caret_prompt "
     RPS1="$host_prompt%~"
 }
 
