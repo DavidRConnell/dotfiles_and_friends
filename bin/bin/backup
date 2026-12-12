@@ -4,13 +4,18 @@
 # Assumes backup drive is labeled "backup".
 
 user=$(whoami)
+repo="thenihility"
+mount_point="/backup"
+remote="olympus"
+excludes_file=${XDG_CONFIG_HOME}/restic/excludes.txt
+host=thevoidII # Since want to keep machines in sync always have same host
+repo_url="sftp:${remote}:${mount_point}/${repo}"
+
 export RESTIC_PASSWORD_COMMAND="sudo -Eu ${user} bash -c \"$RESTIC_PASSWORD_COMMAND\""
 
 usage() {
     echo ""
-    echo "Usage: $(basename $0) backup device"
-    echo "Backups to drive with label \"backup\"."
-    echo "example: $(basename $0)"
+    echo "example: $(basename "$0")"
 }
 
 if [[ "$#" -eq 1 ]] && [[ "$1" = "-h" ]]; then
@@ -18,31 +23,16 @@ if [[ "$#" -eq 1 ]] && [[ "$1" = "-h" ]]; then
     exit 0
 fi
 
-partition=/dev/disk/by-label/backup
-if ! [ -L $partition ]; then
-    echo "Error: partition \"$partition\" not found"
-    exit 1
-fi
+ssh $remote mountpoint -q $mount_point || exit 1
 
-partition=$(readlink $partition)
-partition=/dev/${partition/*\//}
-dev=${partition//[0-9]/}
-mount_point=/run/media/${user}/backup
-excludes_file=${HOME}/.config/restic/excludes.txt
-host=thevoidII # Since want to keep machines in sync always have same host
+sudo -E restic -r "$repo_url" backup "$HOME" \
+    --exclude-file="$excludes_file" \
+    --host="$host"
 
-[[ -d $mount_point ]] || sudo mkdir -p $mount_point
-mountpoint -q $mount_point || sudo mount $partition $mount_point
-
-sudo -E restic -r $mount_point/TheVoidII backup "$HOME" \
-    --exclude-file=$excludes_file \
-    --host=$host
-
-if mountpoint -q /data; then
-    # Data is an external drive so host should be independent of the
-    # system it's currently mounted to.
-    sudo -E restic -r $mount_point/data backup /data \
-        --host=data
-fi
-
-udiskie-umount $mount_point --detach
+sude -E restic -r "$repo_url" forget \
+    --host="$host" \
+    --keep-daily 7 \
+    --keep-weekly 4 \
+    --keep-monhly 12 \
+    --keep-yearly 100 \
+    --prune

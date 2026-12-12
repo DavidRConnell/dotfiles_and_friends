@@ -8,3 +8,16 @@ data/pubmed
 .keras
 .nix-profile
 .npm
+.local/share/neo4j
+iso
+virt
+.config/emacs/eln-cache
+.local/share/qb_containers
+.local/share/containers
+.local/share/Trash
+.local/share/pubmedparser
+.local/share/pubnet
+.cache/abstract2gene
+.local/share/abstract2gene
+.ollama/models
+playground
