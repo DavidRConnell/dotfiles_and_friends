@@ -22,3 +22,4 @@ Vagrantfile
 .dmypy.json
 .python-version.mypy_cache/
 *.patch
+.ruff_cache/
