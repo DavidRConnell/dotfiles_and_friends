@@ -15,7 +15,7 @@ set termguicolors
 
 " ui config
 set	mouse=a
-set number nonumber
+set nonumber
 hi! link FoldColumn Normal
 set foldcolumn=3
 set lazyredraw
