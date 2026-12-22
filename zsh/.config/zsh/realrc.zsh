@@ -40,7 +40,7 @@ ZVM_CURSOR_STYLE_ENABLED=true
 ZSH_SYSTEM_CLIPBOARD_METHOD="xcc"
 
 # Directories
-WORDCHARS=${WORDCHARS//[\/=\.]} # Remove "/" and "=" so they are not part of words
+WORDCHARS=${WORDCHARS//[\/=\._]} # Remove "/" and "=" so they are not part of words
 setopt AUTO_PUSHD
 setopt PUSHD_SILENT
 alias d="dirs -v"
